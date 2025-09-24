@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="TraficLight.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:m="clr-namespace:TraficLight.Models"
+    xmlns:vm="clr-namespace:TraficLight.ViewModels"
+    x:DataType="vm:MainPageVM">
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,*" RowSpacing="6">
+        <Frame>
+            <BoxView BackgroundColor="{Binding RedColor}" />
+        </Frame>
+        <Frame Grid.Row="1">
+            <BoxView BackgroundColor="{Binding YellowColor}" />
+        </Frame>
+        <Frame Grid.Row="2">
+            <BoxView BackgroundColor="{Binding GreenColor}" />
+        </Frame>
+        <Button
+            Grid.Row="3"
+            Command="{Binding ChangeLightCommand}"
+            Text="{x:Static m:Strings.ChangeLightText}" />
+        <Entry 
+            Grid.Row="4"
+            Margin="4"
+            HorizontalTextAlignment="Center"
+            Text="{Binding NumOfSecs}" 
+            Keyboard="Numeric" 
+            Placeholder="{x:Static m:Strings.EnterSecs}"/>
+        <Button 
+            Text="{x:Static m:Strings.Submit}"
+            Command="{Binding Submit}"
+            Grid.Row="5"/>
+        <Button
+            Grid.Row="6"
+            Command="{Binding SwithAutoChangeCommand}"
+            Text="{Binding SwitchChangeLightText}" />
+        <Image
+            Grid.Row="7"
+            HorizontalOptions="Center"
+            Source="{Binding LightImage}"
+            VerticalOptions="Center" />
+    </Grid>
+</ContentPage>
